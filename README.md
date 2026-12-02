@@ -47,6 +47,6 @@ Review suggestions in context. The pages intentionally include unedited “Befor
 
 See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-## Before submitting the upstream contribution
+## OpenDesign contribution
 
-Review the patch, check the repository's contribution rules and open PRs again, and confirm the change is still needed. Do the validation in the OSS sample before submitting its draft PR. After submission, add the actual PR link to the portfolio, and update the status only once confirmed. Do not present the draft as merged or accepted work.
+The Docker quickstart patch was submitted as [OpenDesign PR #9756](https://github.com/nexu-io/open-design/pull/9756). It is not merged. The portfolio includes the source excerpt, the proposed edit, and a downloadable patch.

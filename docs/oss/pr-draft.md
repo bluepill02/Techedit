@@ -2,7 +2,7 @@
 
 **Target:** `nexu-io/open-design:main`  
 **File:** `QUICKSTART.md`  
-**Status:** Draft text. Not opened on GitHub.
+**Status:** This is the original preparation draft. [OpenDesign PR #9756](https://github.com/nexu-io/open-design/pull/9756) is the submitted version.
 
 ## Why
 
@@ -22,7 +22,7 @@ This is a docs-only follow-up to nexu-io/open-design#2801. #2807 covered discove
 - [x] Ran `git diff --check` and `git apply --check` against the pinned upstream file.
 - [ ] Suggested manual review: with Docker Desktop stopped, check that Compose still reports a version while `docker info` cannot connect. Start Docker Desktop, then rerun `docker info` in the same terminal and confirm it returns server information.
 
-## Before submitting
+## Original submission checklist
 
 Search the current pull requests for the same quickstart edit and review the project’s latest [contribution guidance](https://github.com/nexu-io/open-design/blob/main/CONTRIBUTING.md). Rebase to current `main` and recheck the patch and preview. Add a GitHub PR link to the portfolio only if one is actually submitted.
 

@@ -1,6 +1,6 @@
 # OpenDesign: check Docker before starting the app
 
-**Open-source documentation · Proposed patch, not submitted**
+**Open-source documentation · Draft PR submitted upstream**
 
 OpenDesign’s Docker quickstart asks readers to confirm that Compose is installed, then takes them through app configuration before starting Docker containers. A user can pass the first check while the Docker Engine is stopped. Moving the connection check up lets readers resolve the problem before editing configuration.
 
@@ -48,6 +48,6 @@ If Compose prints a version but `docker info` reports that it cannot connect to 
 
 **Review evidence:** The one-file diff passed `git diff --check`, and `git apply --check` passed against the pinned upstream file. Command behavior was checked against Docker’s documentation; an end-to-end Docker Desktop run is not part of this sample.
 
-[Download the Git patch](open-design-docker-preflight.patch) · [Read the draft pull request](pr-draft.md)
+[Download the Git patch](open-design-docker-preflight.patch) · [View OpenDesign PR #9756](https://github.com/nexu-io/open-design/pull/9756)
 
-The before excerpt and patch context are from the OpenDesign project under the [Apache License 2.0](upstream-license.txt). The after version is a proposed edit for this portfolio.
+The before excerpt and patch context are from the OpenDesign project under the [Apache License 2.0](upstream-license.txt). The after version is the edit submitted to OpenDesign. It has not been merged.
