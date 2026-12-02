@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ config.site_description }}">
+  <meta name="color-scheme" content="light">
+  <title>{% if page and not page.is_homepage %}{{ page.title }} | {% endif %}{{ config.site_name }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/mark.svg'|url }}">
+  <link rel="stylesheet" href="{{ 'assets/editorial.css'|url }}">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-grid">
+      <a class="wordmark" href="{{ nav.homepage.url|url }}">
+        <img src="{{ 'assets/mark.svg'|url }}" alt="" width="32" height="32"> Vinusha <span> / EDITING</span>
+      </a>
+      <nav aria-label="Main navigation">
+        {% for item in nav %}
+        <a href="{{ item.url|url }}" {% if item.active %}aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="frame {% if page and page.is_homepage %}home{% else %}reading{% endif %}">
+    {% if page and page.is_homepage %}
+      <div class="hero">
+        <p class="eyebrow"><span aria-hidden="true"></span> TECHNICAL EDITING PORTFOLIO</p>
+        {{ page.content }}
+      </div>
+      <section class="work" aria-labelledby="selected">
+        <div class="work-head"><h2 id="selected">Selected work</h2><p>Three before-and-after case studies</p></div>
+        <div class="cards">
+          <article><p class="card-type">OPEN SOURCE / MARKDOWN + GIT</p><h3><a href="{{ 'oss/index.html'|url }}">A clearer Docker quickstart</a></h3><p>Add a preflight that distinguishes an installed Compose plugin from a reachable Docker engine.</p><span class="tag">Upstream patch draft</span></article>
+          <article><p class="card-type">API REFERENCE / OPENAPI</p><h3><a href="{{ 'api/index.html'|url }}">An incident endpoint, clarified</a></h3><p>Turn a rough endpoint handoff into a reference with parameters, examples, and error recovery.</p><span class="tag">Synthetic API</span></article>
+          <article><p class="card-type">SAAS HELP / UI PROCEDURE</p><h3><a href="{{ 'saas/index.html'|url }}">Schedule a Slack forward</a></h3><p>Turn a release-note draft into a desktop task with prerequisites and distinct send options.</p><span class="tag">Independent practice sample</span></article>
+        </div>
+      </section>
+    {% else %}
+      <div class="article-grid">
+        <article class="prose">{{ page.content if page else '<h1>Page not found</h1>' }}</article>
+        {% if page and page.toc %}
+        <aside><nav aria-label="On this page"><p>ON THIS PAGE</p><ul>
+        {% for anchor in page.toc %}
+          {% if anchor.children %}
+            {% for child in anchor.children %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}
+          {% else %}
+            <li><a href="{{ anchor.url }}">{{ anchor.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+        </ul></nav></aside>
+        {% endif %}
+      </div>
+    {% endif %}
+  </main>
+  <footer class="site-footer frame"><p>VINUSHA / SOFTWARE & SaaS EDITING</p><a href="{{ 'about.html'|url }}">About this site</a></footer>
+</body>
+</html>

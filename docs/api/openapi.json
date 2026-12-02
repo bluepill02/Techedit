@@ -1,0 +1,230 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Northstar Status API",
+    "version": "1.0.0",
+    "description": "Synthetic contract for an editorial portfolio sample. There is no live server."
+  },
+  "servers": [
+    {
+      "url": "https://api.northstar.example"
+    }
+  ],
+  "paths": {
+    "/v1/incidents/{incident_id}": {
+      "get": {
+        "summary": "Get an incident",
+        "description": "Retrieve an incident in the authenticated workspace.",
+        "operationId": "getIncident",
+        "security": [
+          {
+            "workspaceToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "description": "An incident ID composed of inc_ and eight lowercase letters or digits.",
+            "schema": {
+              "type": "string",
+              "pattern": "^inc_[a-z0-9]{8}$"
+            },
+            "example": "inc_ab12cd34"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the incident.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Incident"
+                },
+                "example": {
+                  "id": "inc_ab12cd34",
+                  "title": "Elevated checkout errors",
+                  "status": "monitoring",
+                  "opened_at": "2025-03-19T14:10:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The incident ID does not match the required format.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "const": "invalid_incident_id"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "invalid_incident_id",
+                  "message": "Use a valid incident ID."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The bearer token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "const": "unauthenticated"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "unauthenticated",
+                  "message": "Supply a valid workspace API token."
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer authentication challenge.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "Bearer realm=\"northstar\""
+                },
+                "example": "Bearer realm=\"northstar\""
+              }
+            }
+          },
+          "404": {
+            "description": "The incident does not exist or is outside the authenticated workspace.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "const": "incident_not_found"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "incident_not_found",
+                  "message": "Incident not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "const": "rate_limited"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "rate_limited",
+                  "message": "Wait before trying again."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Number of seconds to wait before retrying.",
+                "required": true,
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "example": 20
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "workspaceToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Workspace API token."
+      }
+    },
+    "schemas": {
+      "Incident": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "opened_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^inc_[a-z0-9]{8}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "investigating",
+              "identified",
+              "monitoring",
+              "resolved"
+            ]
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}
